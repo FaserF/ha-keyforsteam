@@ -1,9 +1,11 @@
 # KeyForSteam Home Assistant Integration 🔑🎮
 
+<!-- ha-marketplace:exclude-start -->
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-keyforsteam/latest/keyforsteam.zip?label=Downloads%20(Current%20release)&style=for-the-badge)](https://github.com/FaserF/ha-keyforsteam/releases)
 [![Ruff](https://img.shields.io/github/actions/workflow/status/FaserF/ha-keyforsteam/ci-orchestrator.yml?label=Ruff&style=for-the-badge)](https://github.com/FaserF/ha-keyforsteam/actions/workflows/ci-orchestrator.yml)
 [![Hassfest](https://img.shields.io/github/actions/workflow/status/FaserF/ha-keyforsteam/ci-orchestrator.yml?label=Hassfest&style=for-the-badge)](https://github.com/FaserF/ha-keyforsteam/actions/workflows/ci-orchestrator.yml)
+<!-- ha-marketplace:exclude-end -->
 
 Track game prices from **KeyForSteam** (AllKeyShop) directly in Home Assistant. Get real-time updates on the lowest prices, best deals, and seller information for your favorite games.
 
@@ -61,10 +63,11 @@ This integration supports all localized versions of the AllKeyShop network. It a
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation 🛠️
 
-### 1. Using HACS (Recommended)
-1. Open **HACS**.
+### 1. Using Home Assistant Marketplace (fka HACS) (Recommended)
+1. Open **Home Assistant Marketplace (fka HACS)**.
 2. Go to **Integrations**.
 3. Click the three dots in the top right and select **Custom repositories**.
 4. Add `https://github.com/FaserF/ha-keyforsteam` (Category: Integration).
@@ -76,6 +79,7 @@ This integration supports all localized versions of the AllKeyShop network. It a
 3. Restart Home Assistant.
 
 ---
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration ⚙️
 

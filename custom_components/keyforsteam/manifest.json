@@ -1,6 +1,10 @@
 {
   "domain": "keyforsteam",
   "name": "KeyforSteam (AllKeyShop)",
+  "categories": [
+    "media_entertainment.gaming",
+    "productivity_information.shopping_groceries"
+  ],
   "codeowners": [
     "@faserf"
   ],
