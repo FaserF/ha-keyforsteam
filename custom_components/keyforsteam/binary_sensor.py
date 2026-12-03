@@ -57,7 +57,7 @@ class KeyforSteamBaseBinarySensor(BinarySensorEntity):
             model="Game Price Tracker",
             entry_type=DeviceEntryType.SERVICE,
             configuration_url=(
-                self._coordinator.data.get("product_url")
+                (self._coordinator.data or {}).get("product_url")
                 if self._coordinator.data
                 else None
             ),

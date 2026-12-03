@@ -179,8 +179,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     coordinator = KeyforSteamDataUpdateCoordinator(hass, entry)
 
-    await coordinator.async_config_entry_first_refresh()
-
     # Automatically clean up legacy per-product issue IDs from previous versions
     from homeassistant.helpers import issue_registry as ir
 
@@ -190,6 +188,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     try:
         await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+        entry.async_create_background_task(
+            hass,
+            coordinator.async_refresh(),
+            f"{DOMAIN}_first_refresh_{entry.entry_id}",
+        )
         _LOGGER.debug(
             "Successfully set up platforms for KeyforSteam entry: %s", PLATFORMS
         )
