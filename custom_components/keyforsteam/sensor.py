@@ -1,6 +1,7 @@
 """KeyForSteam sensor using AllKeyShop JSON-LD structured data."""
 
 import asyncio
+import inspect
 import json
 import logging
 import random
@@ -44,6 +45,26 @@ from .const import (
     REPAIR_THRESHOLD_HOURS,
     UPDATE_INTERVAL_HOURS,
 )
+
+
+def _async_create_issue(
+    hass: HomeAssistant,
+    domain: str,
+    issue_id: str,
+    *,
+    config_entry_id: str | None = None,
+    **kwargs: Any,
+) -> None:
+    """Create a repair issue compatible with HA versions before and after 2026.12."""
+    from homeassistant.helpers import issue_registry as ir
+
+    if (
+        config_entry_id is not None
+        and "config_entry_id" in inspect.signature(ir.async_create_issue).parameters
+    ):
+        kwargs["config_entry_id"] = config_entry_id
+    ir.async_create_issue(hass, domain, issue_id, **kwargs)
+
 
 # Markers that indicate a Cloudflare/bot-detection page (applies to both
 # non-200 responses AND to 200 responses that are challenge pages).
@@ -400,7 +421,7 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
             ).total_seconds() / 3600
 
         if hours_since_success >= REPAIR_THRESHOLD_HOURS:
-            ir.async_create_issue(
+            _async_create_issue(
                 self.hass,
                 DOMAIN,
                 issue_id,
@@ -418,11 +439,11 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
 
     async def _handle_not_found_repair(self, is_404: bool):
         """Handle calculation and creation/resolution of 404 repair."""
-        from homeassistant.helpers import issue_registry as ir
-
         issue_id = f"{REPAIR_PRODUCT_NOT_FOUND}_{self.product_id}"
 
         if not is_404:
+            from homeassistant.helpers import issue_registry as ir
+
             ir.async_delete_issue(self.hass, DOMAIN, issue_id)
             self.not_found_repair_created = False
             return
@@ -430,7 +451,9 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
         if self.not_found_repair_created:
             return
 
-        ir.async_create_issue(
+        from homeassistant.helpers import issue_registry as ir
+
+        _async_create_issue(
             self.hass,
             DOMAIN,
             issue_id,
@@ -765,7 +788,7 @@ class KeyforSteamBaseEntity(SensorEntity):
             model="Game Price Tracker",
             entry_type=DeviceEntryType.SERVICE,
             configuration_url=(
-                self._coordinator.data.get("product_url")
+                (self._coordinator.data or {}).get("product_url")
                 if self._coordinator.data
                 else None
             ),
