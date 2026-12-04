@@ -180,8 +180,8 @@ async def test_non_cloudflare_403_retries(coordinator):
 
 
 @pytest.mark.asyncio
-async def test_setup_entry_raises_if_first_refresh_fails(mock_hass, mock_config_entry):
-    """async_setup_entry should raise when first refresh fails so HA handles retry."""
+async def test_setup_entry_schedules_non_blocking_refresh(mock_hass, mock_config_entry):
+    """async_setup_entry should schedule refresh in background without blocking HA startup."""
     with patch("homeassistant.helpers.frame.report_usage"):
         from custom_components.keyforsteam import async_setup_entry
 
@@ -189,12 +189,16 @@ async def test_setup_entry_raises_if_first_refresh_fails(mock_hass, mock_config_
         "custom_components.keyforsteam.sensor.KeyforSteamDataUpdateCoordinator"
     ) as mock_coord_class:
         mock_coord = MagicMock()
-        mock_coord.async_config_entry_first_refresh = AsyncMock(
-            side_effect=Exception("Cloudflare block!")
-        )
+        mock_coord.async_refresh = AsyncMock(side_effect=Exception("Cloudflare block!"))
         mock_coord.product_name = "Test Game"
         mock_coord.product_id = "12345"
         mock_coord_class.return_value = mock_coord
+        mock_config_entry.async_create_background_task = MagicMock(
+            side_effect=lambda _hass, coro, *_args: (
+                coro.close() if hasattr(coro, "close") else None
+            )
+        )
 
-        with pytest.raises(Exception, match="Cloudflare block!"):
-            await async_setup_entry(mock_hass, mock_config_entry)
+        result = await async_setup_entry(mock_hass, mock_config_entry)
+        assert result is True
+        mock_config_entry.async_create_background_task.assert_called_once()
