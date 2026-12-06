@@ -35,8 +35,8 @@ Track game prices from **KeyForSteam** (AllKeyShop) directly in Home Assistant. 
 | **Home Assistant Green & Offizielle Smart-Home-Hardware** | Empfohlene Hardware-Basis für lokale Home Assistant Integrationen | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-hardware) |
 | **Home Assistant Connect ZBT-1 (Zigbee / Thread)** | Lokales Zigbee2MQTT, ZHA & Matter-over-Thread Funknetz | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-zigbee) |
 
-
 ---
+
 ## Features ✨
 
 - **Game Search**: Easily find and add games using the built-in search with autocomplete.
@@ -67,6 +67,7 @@ This integration supports all localized versions of the AllKeyShop network. It a
 ## Installation 🛠️
 
 ### 1. Using Home Assistant Marketplace (fka HACS) (Recommended)
+
 1. Open **Home Assistant Marketplace (fka HACS)**.
 2. Go to **Integrations**.
 3. Click the three dots in the top right and select **Custom repositories**.
@@ -74,6 +75,7 @@ This integration supports all localized versions of the AllKeyShop network. It a
 5. Search for **KeyForSteam** and click **Download**.
 
 ### 2. Manual Installation
+
 1. Download the latest [release](https://github.com/FaserF/ha-keyforsteam/releases/latest).
 2. Copy the `custom_components/keyforsteam` folder to your Home Assistant `<config_dir>/custom_components/` directory.
 3. Restart Home Assistant.
@@ -90,7 +92,9 @@ This integration supports all localized versions of the AllKeyShop network. It a
 5. **Step 2**: Select the correct game from the dropdown, choose your preferred currency, and configure options.
 
 ### Ignore Unrealistic Prices 🛡️
+
 Key reseller websites sometimes contain dummy or placeholder prices (e.g. `0.02€` or preorder deposits). To prevent these from skewing your statistics, the **"Ignore unrealistic prices"** option is enabled by default:
+
 - **Absolute Floor**: Filters out all price offers below `0.80€` (or equivalent USD/GBP).
 - **Outlier Detection**: Discards the lowest price if it is **70% or more cheaper** than the second cheapest price (indicating a massive drop/outlier).
 - **Configuration**: This can be enabled/disabled during the setup flow or adjusted at any time in the integration's **Configure** (Options Flow) menu.
@@ -100,6 +104,7 @@ Key reseller websites sometimes contain dummy or placeholder prices (e.g. `0.02�
 ## Entity Details 📊
 
 ### Main Sensor (`sensor.keyforsteam_<game>_price`)
+
 - **State**: Lowest current price.
 - **Attributes**:
   - `low_price`: Current cheapest price.
@@ -110,32 +115,38 @@ Key reseller websites sometimes contain dummy or placeholder prices (e.g. `0.02�
   - `product_url`: Direct link to the price comparison page.
 
 ### Rating Sensor (`sensor.keyforsteam_<game>_rating`)
+
 - **State**: Average user rating (e.g., 4.5).
 - **Attributes**: `rating_count`.
 
 ### Offer Count Sensor (`sensor.keyforsteam_<game>_offer_count`)
+
 - **State**: Number of stores selling the game.
 
 ### Stock Status (`binary_sensor.keyforsteam_<game>_stock`)
+
 - **State**: `on` if at least one offer is available.
 
 ### Price Alert (`binary_sensor.keyforsteam_<game>_price_alert`)
+
 - **State**: `on` if price is below the threshold set in integration options.
 - **Configuration**: Set the threshold in the integration's **Configure** menu.
 
 ### Image Entity (`image.keyforsteam_<game>_game_image`)
+
 - **State**: Displays the cover image of the game.
 
 ### Budget Limit (`number.keyforsteam_<game>_budget_limit`)
+
 - **State**: Persistent slider representing your personal budget threshold for purchasing the game.
 
-
-
 ### Price Drop Event (`event.keyforsteam_<game>_price_drop_event`)
+
 - **Fires**: When the lowest price decreases.
 - **Event Data**: `previous_price`, `current_price`, `difference`.
 
 ### Update Button (`button.keyforsteam_<game>_update`)
+
 - **Action**: Immediately refresh the game data.
 
 ---
@@ -143,9 +154,11 @@ Key reseller websites sometimes contain dummy or placeholder prices (e.g. `0.02�
 ## Integration Actions ⚡
 
 ### `keyforsteam.get_prices`
+
 Fetch top prices dynamically for any game without requiring persistent sensors.
+
 - **Arguments**: `game_name` (e.g., `"Elden Ring"`)
-- **Returns**: 
+- **Returns**:
   - `game_name`: The catalog match.
   - `url`: The comparison page URL.
   - `best_price`: The overall lowest price.
@@ -176,8 +189,6 @@ intents:
           - "was kostet {game}"
 ```
 
-
-
 ---
 
 ## Data Source & API 🛠️
@@ -185,13 +196,17 @@ intents:
 This integration uses a combination of two reliable methods to provide up-to-date gaming data:
 
 ### 1. Game Search API
+
 For the initial search and autocomplete during setup, the integration accesses the **AllKeyShop Catalog API**:
+
 - **Endpoint**: `https://www.allkeyshop.com/api/v2/vaks.php?action=gameNames`
 - **Data**: A comprehensive list of over 195,000 games with their unique IDs and standard names.
 - **Search Optimization**: The integration uses a custom scoring system to prioritize base games over DLCs and Map Packs.
 
 ### 2. Live Price Extraction (JSON-LD)
+
 To avoid unstable web scraping and ensure high data accuracy, the integration extracts structured **JSON-LD (Schema.org)** data directly from the product pages:
+
 - **How it works**: Every product page contains a hidden `<script type="application/ld+json">` block that contains the official product metadata (ID, Price, Seller, Availability).
 - **Stability**: This is a standard format used for search engine optimization (SEO), making it much more stable than parsing HTML elements.
 - **Auto-Selection**: The integration automatically chooses the best website based on your configured currency (see [Supported Websites](#supported-websites-🌍)).
@@ -219,6 +234,7 @@ action:
       data:
         url: "{{ state_attr('sensor.keyforsteam_call_of_duty_black_ops_6_price', 'product_url') }}"
 ```
+
 </details>
 
 <details>
@@ -238,6 +254,7 @@ action:
         Elden Ring: {{ states('sensor.keyforsteam_elden_ring_price') }}€
         Factorio: {{ states('sensor.keyforsteam_factorio_price') }}€
 ```
+
 </details>
 
 <details>
@@ -259,6 +276,7 @@ action:
       color_name: green
       brightness: 255
 ```
+
 </details>
 
 ---
@@ -266,13 +284,16 @@ action:
 ## Troubleshooting 🔍
 
 If the sensor shows "Unknown" or hasn't updated in a while:
+
 1. Enable debug logging in `configuration.yaml`:
+
    ```yaml
    logger:
      default: info
      logs:
        custom_components.keyforsteam: debug
    ```
+
 2. Check the logs under **System** -> **Logs**.
 3. If errors persist for 24h, check the **Repairs** section for a known API issue notification.
 
