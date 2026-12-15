@@ -9,6 +9,9 @@
     "@faserf"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "dependencies": [],
   "documentation": "https://github.com/faserf/ha-keyforsteam",
   "integration_type": "service",
