@@ -91,15 +91,20 @@ async def test_async_setup_entry(mock_hass, mock_config_entry):
         "custom_components.keyforsteam.sensor.KeyforSteamDataUpdateCoordinator"
     ) as mock_coord_class:
         mock_coord = MagicMock()
-        mock_coord.async_config_entry_first_refresh = AsyncMock()
+        mock_coord.async_refresh = AsyncMock()
         mock_coord_class.return_value = mock_coord
+        mock_config_entry.async_create_background_task = MagicMock(
+            side_effect=lambda _hass, coro, *_args: (
+                coro.close() if hasattr(coro, "close") else None
+            )
+        )
 
         result = await async_setup_entry(mock_hass, mock_config_entry)
 
         assert result is True
         assert DOMAIN in mock_hass.data
         assert mock_config_entry.entry_id in mock_hass.data[DOMAIN]
-        mock_coord.async_config_entry_first_refresh.assert_called_once()
+        mock_config_entry.async_create_background_task.assert_called_once()
         mock_hass.config_entries.async_forward_entry_setups.assert_called_once()
 
 

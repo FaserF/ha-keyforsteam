@@ -2,15 +2,13 @@
   "domain": "keyforsteam",
   "name": "KeyforSteam (AllKeyShop)",
   "categories": [
-    "media_entertainment.gaming"
+    "media_entertainment.gaming",
+    "productivity_information.shopping_groceries"
   ],
   "codeowners": [
     "@faserf"
   ],
   "config_flow": true,
-  "connectivity": [
-    "cloud"
-  ],
   "dependencies": [],
   "documentation": "https://github.com/faserf/ha-keyforsteam",
   "integration_type": "service",
