@@ -82,6 +82,8 @@ async def test_async_step_select(flow):
                 "payment_method": "lowest_fees",
             }
         )
+        if result.get("step_id") == "privacy":
+            result = await flow.async_step_privacy({"privacy_accepted": True})
         assert result["type"] == "create_entry"
         assert result["title"] == "Test Game"
 
@@ -117,6 +119,8 @@ async def test_async_step_select_no_prices_warning(flow):
                 "payment_method": "lowest_fees",
             }
         )
+        if result2.get("step_id") == "privacy":
+            result2 = await flow.async_step_privacy({"privacy_accepted": True})
         assert result2["type"] == "create_entry"
         assert result2["title"] == "Test Game"
 

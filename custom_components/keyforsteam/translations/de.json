@@ -22,6 +22,13 @@
           "ignore_unrealistic_prices": "Unrealistische Preise ignorieren (ignoriere <0.80€ oder >70% Preisabfall)",
           "payment_method": "Zahlungsmethode (Preisvergleich)"
         }
+      },
+      "privacy": {
+        "title": "Datenverarbeitung & Datenschutz",
+        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
+        "data": {
+          "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie"
+        }
       }
     },
     "error": {
@@ -29,7 +36,10 @@
       "invalid_selection": "Ungültige Spielauswahl. Bitte versuche es erneut.",
       "required": "Dieses Feld ist erforderlich.",
       "cannot_connect": "Verbindung zum Preisverfolgungsdienst nicht möglich.",
-      "no_prices_warning": "Achtung: Für dieses Spiel wurden keine Preise gefunden (z.B. weil es noch nicht erschienen oder ausverkauft ist). Bis Preise verfügbar sind, wird 0,00€ verwendet. **Klicke erneut auf Absenden, um fortzufahren.**"
+      "no_prices_warning": "Achtung: Für dieses Spiel wurden keine Preise gefunden (z.B. weil es noch nicht erschienen oder ausverkauft ist). Bis Preise verfügbar sind, wird 0,00€ verwendet. **Klicke erneut auf Absenden, um fortzufahren.**",
+      "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren.",
+      "invalid_auth": "Ungültige Zugangsdaten.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
     },
     "abort": {
       "already_configured": "Dieses Spiel ist bereits konfiguriert."

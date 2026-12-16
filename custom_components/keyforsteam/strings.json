@@ -22,6 +22,13 @@
           "ignore_unrealistic_prices": "Ignore unrealistic prices (ignore <0.80€ or >70% price drops)",
           "payment_method": "Payment Method (price comparison)"
         }
+      },
+      "privacy": {
+        "title": "Data Processing & Privacy",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "data": {
+          "privacy_accepted": "I understand and accept this data processing"
+        }
       }
     },
     "error": {
@@ -29,7 +36,10 @@
       "invalid_selection": "Invalid game selection. Please try again.",
       "required": "This field is required.",
       "cannot_connect": "Unable to connect to the price tracking service.",
-      "no_prices_warning": "Warning: No prices found for this game. It might be unreleased or out of stock. 0.00€ will be used until prices are available. Click submit again to proceed."
+      "no_prices_warning": "Warning: No prices found for this game. It might be unreleased or out of stock. 0.00€ will be used until prices are available. Click submit again to proceed.",
+      "privacy_required": "Please confirm the data processing notice to continue.",
+      "invalid_auth": "Invalid authentication credentials.",
+      "unknown": "Unexpected error occurred."
     },
     "abort": {
       "already_configured": "This game is already configured."

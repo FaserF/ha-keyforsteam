@@ -27,6 +27,7 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
     ALLKEYSHOP_PRODUCT_URL,
     CONF_ALLOW_ACCOUNTS,
@@ -62,7 +63,7 @@ def safe_float(value, default=0.0) -> float:
 _LOGGER = logging.getLogger(__name__)
 
 
-class KeyforSteamConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore
+class KeyforSteamConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
     """Handle a config flow for KeyforSteam."""
 
     VERSION = 1
@@ -319,7 +320,7 @@ class KeyforSteamConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: 
                         errors["base"] = "no_prices_warning"
 
                 if not errors:
-                    return self.async_create_entry(
+                    return await self.async_finish_with_privacy(
                         title=game_name,
                         data={
                             CONF_PRODUCT_ID: str(game_id),
@@ -401,7 +402,7 @@ class KeyforSteamConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: 
         return KeyforSteamOptionsFlow(config_entry)
 
 
-class KeyforSteamOptionsFlow(config_entries.OptionsFlow):
+class KeyforSteamOptionsFlow(BaseOptionsFlow):
     """Handle options flow for KeyforSteam."""
 
     def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
