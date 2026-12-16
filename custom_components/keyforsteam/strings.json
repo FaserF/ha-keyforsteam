@@ -43,6 +43,9 @@
     },
     "abort": {
       "already_configured": "This game is already configured."
+    },
+    "progress": {
+      "connecting": "Connecting and validating configuration..."
     }
   },
   "selector": {
