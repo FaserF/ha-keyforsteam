@@ -16,7 +16,7 @@
     "http",
     "panel_custom"
   ],
-  "documentation": "https://github.com/faserf/ha-keyforsteam",
+  "documentation": "https://faserf.github.io/ha-keyforsteam/",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/faserf/ha-keyforsteam/issues",

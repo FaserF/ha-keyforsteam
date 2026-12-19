@@ -1,10 +1,42 @@
-# KeyForSteam Home Assistant Integration 🔑🎮
+<!-- readme:header-start -->
+<!-- ha-marketplace:exclude-start -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=KeyforSteam%20%28AllKeyShop%29&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=Homeassistant%20integration%20to%20track%20keyforsteam%20game%20prices&descAlignY=68&descSize=18" alt="KeyforSteam (AllKeyShop) Banner" width="100%">
+</p>
+<!-- ha-marketplace:exclude-end -->
+
+# KeyforSteam (AllKeyShop)
 
 <!-- ha-marketplace:exclude-start -->
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
+[![CI](https://github.com/FaserF/ha-keyforsteam/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-keyforsteam/actions/workflows/ci.yml)
+[![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-keyforsteam/latest/keyforsteam.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-keyforsteam/releases)
+[![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-keyforsteam?style=flat-square)](https://github.com/FaserF/ha-keyforsteam/releases)
+[![License](https://img.shields.io/github/license/FaserF/ha-keyforsteam.svg?style=flat-square)](LICENSE)
+[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-keyforsteam&category=integration)
+[![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=keyforsteam)
+[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-keyforsteam/)
+<!-- ha-marketplace:exclude-end -->
+
+Homeassistant integration to track keyforsteam game prices
+
+## 🧭 Quick Links
+
+| | | | |
+| :--- | :--- | :--- | :--- |
+| [📖 Docs](https://faserf.github.io/ha-keyforsteam/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-keyforsteam/issues) |
+| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+<!-- readme:header-end -->
+
+<!-- readme:docs-start -->
+## 📖 Documentation & Guides
+
+> Browse the interactive documentation UI at **[https://faserf.github.io/ha-keyforsteam/](https://faserf.github.io/ha-keyforsteam/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+
+[🛡️ Security](https://faserf.github.io/ha-keyforsteam/security/)
+<!-- readme:docs-end -->
+
+<!-- readme:custom-start -->
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-keyforsteam/latest/keyforsteam.zip?label=Downloads%20(Current%20release)&style=for-the-badge)](https://github.com/FaserF/ha-keyforsteam/releases)
-[![Ruff](https://img.shields.io/github/actions/workflow/status/FaserF/ha-keyforsteam/ci-orchestrator.yml?label=Ruff&style=for-the-badge)](https://github.com/FaserF/ha-keyforsteam/actions/workflows/ci.yml)
-[![Hassfest](https://img.shields.io/github/actions/workflow/status/FaserF/ha-keyforsteam/ci-orchestrator.yml?label=Hassfest&style=for-the-badge)](https://github.com/FaserF/ha-keyforsteam/actions/workflows/ci.yml)
 <!-- ha-marketplace:exclude-end -->
 
 Track game prices from **KeyForSteam** (AllKeyShop) directly in Home Assistant. Get real-time updates on the lowest prices, best deals, and seller information for your favorite games.
@@ -22,7 +54,6 @@ Track game prices from **KeyForSteam** (AllKeyShop) directly in Home Assistant. 
 <div align="center">
 
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
-[![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
 
 </div>
 
@@ -308,3 +339,53 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 ## Disclaimer ⚖️
 
 This integration is not an official product of AllKeyShop or KeyForSteam. It uses publicly available data provided for search engines. Please respect the terms of service of the website.
+<!-- readme:custom-end -->
+
+<!-- readme:install-start -->
+<!-- ha-marketplace:exclude-start -->
+## 📦 Installation
+
+### Home Assistant Marketplace (fka HACS) (Recommended)
+
+1. Open **Home Assistant Marketplace** (or **HACS**) in Home Assistant.
+2. Search for **ha-keyforsteam** (or add `https://github.com/FaserF/ha-keyforsteam` as a custom repository).
+3. Download the integration and restart Home Assistant.
+4. Add the integration via **Settings → Devices & Services → Add Integration** (`keyforsteam`).
+
+> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://fabiseitz.de/ha](https://fabiseitz.de/ha)
+
+<!-- ha-marketplace:exclude-end -->
+<!-- readme:install-end -->
+
+<!-- readme:support-start -->
+## ❤️ Support This Project
+
+> I maintain this project in my **free time** — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.
+
+<div align="center">
+
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
+[![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
+
+</div>
+
+More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+<!-- readme:support-end -->
+
+<!-- readme:footer-start -->
+## 🤖 Autonomous Agent Commands
+
+Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
+
+- `@faserf-hermes-agent review` — Request an on-demand automated code review.
+- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
+- `@faserf-hermes-agent help` — Display supported commands and capabilities.
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/ha-keyforsteam/issues).
+
+## 📄 License
+
+Distributed under the [MIT License](LICENSE).
+<!-- readme:footer-end -->
