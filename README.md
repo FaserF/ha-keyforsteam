@@ -45,20 +45,6 @@ Track game prices from **KeyForSteam** (AllKeyShop) directly in Home Assistant. 
 
 ---
 
-## ❤️ Support This Project
-
-> I maintain this integration in my **free time alongside my regular job** — bug hunting, new features, and testing on real hardware. Test devices cost money, and every donation helps me stay independent and free up more time for open-source work.
->
-> Donations are completely voluntary — but the more support I receive, the less I depend on other income sources and the more time I can realistically invest into these GitHub projects. 💪
-
-<div align="center">
-
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
-
-</div>
-
----
-
 ## 🔌 Recommended Hardware & Ecosystem Links
 
 | Device / Service | Integration Use Case | Link |
@@ -95,25 +81,6 @@ This integration supports all localized versions of the AllKeyShop network. It a
 ---
 
 <!-- ha-marketplace:exclude-start -->
-## Installation 🛠️
-
-### 1. Using Home Assistant Marketplace (fka HACS) (Recommended)
-
-1. Open **Home Assistant Marketplace (fka HACS)**.
-2. Go to **Integrations**.
-3. Click the three dots in the top right and select **Custom repositories**.
-4. Add `https://github.com/FaserF/ha-keyforsteam` (Category: Integration).
-5. Search for **KeyForSteam** and click **Download**.
-
-### 2. Manual Installation
-
-1. Download the latest [release](https://github.com/FaserF/ha-keyforsteam/releases/latest).
-2. Copy the `custom_components/keyforsteam` folder to your Home Assistant `<config_dir>/custom_components/` directory.
-3. Restart Home Assistant.
-
----
-<!-- ha-marketplace:exclude-end -->
-
 ## Configuration ⚙️
 
 1. Navigate to **Settings** -> **Devices & Services**.
@@ -330,12 +297,6 @@ If the sensor shows "Unknown" or hasn't updated in a while:
 
 ---
 
-## Contributing 🤝
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
----
-
 ## Disclaimer ⚖️
 
 This integration is not an official product of AllKeyShop or KeyForSteam. It uses publicly available data provided for search engines. Please respect the terms of service of the website.
@@ -369,7 +330,7 @@ This integration is not an official product of AllKeyShop or KeyForSteam. It use
 
 </div>
 
-More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+More sponsorship options: [https://github.com/sponsors/FaserF](https://github.com/sponsors/FaserF)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
