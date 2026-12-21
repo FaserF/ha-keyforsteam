@@ -1,3 +1,5 @@
+from typing import Any
+
 """Config flow for KeyforSteam integration."""
 
 import asyncio
@@ -50,7 +52,7 @@ from .const import (
 )
 
 
-def safe_float(value, default=0.0) -> float:
+def safe_float(value: Any, default: Any = 0.0) -> float:
     """Safely convert a value to float, handling None, string, etc."""
     if value is None:
         return default
@@ -68,14 +70,14 @@ class KeyforSteamConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
 
     VERSION = 1
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize the config flow."""
         self._games_cache = None
         self._selected_game = None
-        self._search_results = []
+        self._search_results: list[Any] = []
         self._price_checked = None
 
-    async def _fetch_games_catalog(self):
+    async def _fetch_games_catalog(self) -> Any:
         """Fetch games catalog from AllKeyShop API."""
         if self._games_cache is not None:
             return self._games_cache
@@ -238,7 +240,7 @@ class KeyforSteamConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
             _LOGGER.error("Error checking game prices in config flow: %s", e)
         return False
 
-    async def async_step_user(self, user_input=None):
+    async def async_step_user(self, user_input: Any = None) -> Any:
         """Handle the initial step - game search."""
         errors = {}
 
@@ -277,7 +279,7 @@ class KeyforSteamConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
             },
         )
 
-    async def async_step_select(self, user_input=None):
+    async def async_step_select(self, user_input: Any = None) -> Any:
         """Handle game selection step."""
         errors = {}
 
@@ -397,7 +399,7 @@ class KeyforSteamConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
 
     @staticmethod
     @callback
-    def async_get_options_flow(config_entry):
+    def async_get_options_flow(config_entry: Any) -> Any:
         """Get the options flow for this handler."""
         return KeyforSteamOptionsFlow(config_entry)
 
@@ -410,7 +412,7 @@ class KeyforSteamOptionsFlow(BaseOptionsFlow):
         super().__init__()
         self._config_entry = config_entry
 
-    async def async_step_init(self, user_input=None):
+    async def async_step_init(self, user_input: Any = None) -> Any:
         """Handle options flow."""
         # Get current values from options or data
         options = (

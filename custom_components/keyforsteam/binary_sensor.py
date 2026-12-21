@@ -1,3 +1,5 @@
+from typing import Any
+
 """Binary sensor for KeyforSteam price alerts."""
 
 import logging
@@ -20,7 +22,7 @@ _LOGGER = logging.getLogger(__name__)
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
-):
+) -> None:
     """Set up KeyforSteam binary sensors from a config entry."""
     coordinator = hass.data[DOMAIN][entry.entry_id]["coordinator"]
 
@@ -35,14 +37,14 @@ async def async_setup_entry(
 class KeyforSteamBaseBinarySensor(BinarySensorEntity):
     """Base class for KeyforSteam binary sensors."""
 
-    def __init__(self, coordinator, entry: ConfigEntry):
+    def __init__(self, coordinator: Any, entry: ConfigEntry) -> None:
         """Initialize the binary sensor."""
         self._coordinator = coordinator
         self._entry = entry
         self._attr_has_entity_name = True
 
     @property
-    def available(self):
+    def available(self) -> Any:
         """Return if entity is available."""
         return self._coordinator.last_update_success
 
@@ -63,7 +65,7 @@ class KeyforSteamBaseBinarySensor(BinarySensorEntity):
             ),
         )
 
-    async def async_added_to_hass(self):
+    async def async_added_to_hass(self) -> None:
         """Subscribe to updates."""
         self.async_on_remove(
             self._coordinator.async_add_listener(self.async_write_ha_state)
@@ -76,7 +78,7 @@ class KeyforSteamPriceAlertSensor(KeyforSteamBaseBinarySensor):
     _attr_icon = "mdi:tag-alert"
     _attr_translation_key = "price_alert"
 
-    def __init__(self, coordinator, entry: ConfigEntry):
+    def __init__(self, coordinator: Any, entry: ConfigEntry) -> None:
         """Initialize the binary sensor."""
         super().__init__(coordinator, entry)
         self._attr_unique_id = f"keyforsteam_{coordinator.product_id}_price_alert"
@@ -99,7 +101,7 @@ class KeyforSteamPriceAlertSensor(KeyforSteamBaseBinarySensor):
         return "mdi:tag-alert" if self.is_on else "mdi:tag-outline"
 
     @property
-    def is_on(self):
+    def is_on(self) -> Any:
         """Return True if price is below threshold."""
         if not self._coordinator.data:
             return False
@@ -111,7 +113,7 @@ class KeyforSteamPriceAlertSensor(KeyforSteamBaseBinarySensor):
         return float(low_price) <= self._threshold
 
     @property
-    def extra_state_attributes(self):
+    def extra_state_attributes(self) -> Any:
         """Return the state attributes."""
         threshold = self._threshold
         attributes = {"threshold": threshold}
@@ -131,7 +133,7 @@ class KeyforSteamStockBinarySensor(KeyforSteamBaseBinarySensor):
     _attr_icon = "mdi:package-variant"
     _attr_translation_key = "stock"
 
-    def __init__(self, coordinator, entry: ConfigEntry):
+    def __init__(self, coordinator: Any, entry: ConfigEntry) -> None:
         """Initialize the binary sensor."""
         super().__init__(coordinator, entry)
         self._attr_unique_id = f"keyforsteam_{coordinator.product_id}_stock"
@@ -142,7 +144,7 @@ class KeyforSteamStockBinarySensor(KeyforSteamBaseBinarySensor):
         return "mdi:package-variant" if self.is_on else "mdi:package-variant-closed"
 
     @property
-    def is_on(self):
+    def is_on(self) -> Any:
         """Return True if game is in stock."""
         if not self._coordinator.data:
             return False

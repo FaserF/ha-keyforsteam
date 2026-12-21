@@ -1,3 +1,5 @@
+from typing import Any
+
 """Number entity for KeyforSteam price budget alerts."""
 
 import logging
@@ -16,7 +18,7 @@ _LOGGER = logging.getLogger(__name__)
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
-):
+) -> None:
     """Set up KeyforSteam number entities from a config entry."""
     _LOGGER.debug(
         "Setting up KeyforSteam number entities for entry: %s", entry.entry_id
@@ -37,7 +39,7 @@ class KeyforSteamBudgetNumber(RestoreNumber):
     _attr_native_step = 1.0
     _attr_mode = NumberMode.BOX
 
-    def __init__(self, coordinator, entry: ConfigEntry):
+    def __init__(self, coordinator: Any, entry: ConfigEntry) -> None:
         """Initialize the budget number entity."""
         super().__init__()
         self.coordinator = coordinator

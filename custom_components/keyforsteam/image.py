@@ -1,3 +1,5 @@
+from typing import Any
+
 """Image entity for KeyforSteam game coverage."""
 
 import logging
@@ -17,7 +19,7 @@ _LOGGER = logging.getLogger(__name__)
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
-):
+) -> None:
     """Set up the KeyforSteam image entity from a config entry."""
     _LOGGER.debug("Setting up KeyforSteam image entity for entry: %s", entry.entry_id)
     coordinator = hass.data[DOMAIN][entry.entry_id]["coordinator"]
@@ -58,7 +60,7 @@ class KeyforSteamGameImage(ImageEntity):
         return None
 
     @property
-    def image_last_updated(self):
+    def image_last_updated(self) -> Any:
         """Return timestamp of when the image was last updated."""
         if self.coordinator.data:
             last_updated = self.coordinator.data.get("last_updated")
@@ -84,7 +86,7 @@ class KeyforSteamGameImage(ImageEntity):
             ),
         )
 
-    async def async_added_to_hass(self):
+    async def async_added_to_hass(self) -> None:
         """Subscribe to updates."""
         self.async_on_remove(
             self.coordinator.async_add_listener(self.async_write_ha_state)

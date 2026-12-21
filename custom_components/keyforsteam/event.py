@@ -18,7 +18,7 @@ _LOGGER = logging.getLogger(__name__)
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
-):
+) -> None:
     """Set up KeyforSteam event entities from a config entry."""
     _LOGGER.debug("Setting up KeyforSteam event entities for entry: %s", entry.entry_id)
     coordinator = hass.data[DOMAIN][entry.entry_id]["coordinator"]

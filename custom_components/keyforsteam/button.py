@@ -17,7 +17,7 @@ _LOGGER = logging.getLogger(__name__)
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
-):
+) -> None:
     """Set up KeyforSteam button from a config entry."""
     coordinator = hass.data[DOMAIN][entry.entry_id]["coordinator"]
     async_add_entities([KeyforSteamUpdateButton(coordinator, entry)])

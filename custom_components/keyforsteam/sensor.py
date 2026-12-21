@@ -102,7 +102,7 @@ _LOGGER = logging.getLogger(__name__)
 UPDATE_INTERVAL = timedelta(hours=UPDATE_INTERVAL_HOURS)
 
 
-def safe_float(value, default=0.0) -> float:
+def safe_float(value: Any, default: Any = 0.0) -> float:
     """Safely convert a value to float, handling None, string, etc."""
     if value is None:
         return default
@@ -165,7 +165,7 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
             update_interval=timedelta(hours=self.update_interval_hours),
         )
 
-    def _build_product_url(self):
+    def _build_product_url(self) -> Any:
         """Build product page URL from product slug or name."""
         if self.product_slug:
             slug = self.product_slug
@@ -187,7 +187,7 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
         else:
             return ALLKEYSHOP_PRODUCT_URL.format(slug=slug)
 
-    def _extract_json_ld(self, html):
+    def _extract_json_ld(self, html: Any) -> Any:
         """Extract JSON-LD Product schema from HTML."""
         pattern = r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>'
         matches = re.findall(pattern, html, re.DOTALL | re.IGNORECASE)
@@ -218,7 +218,7 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
 
         return None
 
-    def _parse_offers(self, product_data, url):
+    def _parse_offers(self, product_data: Any, url: Any) -> Any:
         """Parse offers from Product JSON-LD schema."""
         offers_data = product_data.get("offers")
         if not isinstance(offers_data, dict):
@@ -276,7 +276,7 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
 
         return result
 
-    def _extract_game_page_trans(self, html):
+    def _extract_game_page_trans(self, html: Any) -> Any:
         """Extract gamePageTrans JSON from the page source."""
         try:
             match = re.search(r"var gamePageTrans\s*=\s*(\{.*?\});", html, re.DOTALL)
@@ -286,7 +286,7 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
             _LOGGER.error("Error parsing gamePageTrans: %s", e)
         return None
 
-    def _parse_game_page_trans(self, game_data, url):
+    def _parse_game_page_trans(self, game_data: Any, url: Any) -> Any:
         """Parse offers from gamePageTrans JS object."""
         if not isinstance(game_data, dict):
             return None
@@ -395,7 +395,7 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
         result["offers"].sort(key=lambda x: x.get("price", float("inf")))
         return result
 
-    async def _handle_api_repair(self, failed: bool):
+    async def _handle_api_repair(self, failed: bool) -> None:
         """Handle calculation and creation/resolution of API failure repair."""
         from homeassistant.helpers import issue_registry as ir
 
@@ -437,7 +437,7 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
             )
             self.api_repair_created = True
 
-    async def _handle_not_found_repair(self, is_404: bool):
+    async def _handle_not_found_repair(self, is_404: bool) -> None:
         """Handle calculation and creation/resolution of 404 repair."""
         issue_id = f"{REPAIR_PRODUCT_NOT_FOUND}_{self.product_id}"
 
@@ -469,7 +469,7 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
         )
         self.not_found_repair_created = True
 
-    async def _async_update_data(self):
+    async def _async_update_data(self) -> Any:
         """Fetch data from product page with retries, jitter, and anti-ban logic.
 
         Key design decisions to avoid Cloudflare bans:
@@ -731,7 +731,7 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
             f"Failed to update data after {MAX_RETRIES} attempts. Last error: {last_error}"
         )
 
-    def _set_cloudflare_backoff(self):
+    def _set_cloudflare_backoff(self) -> None:
         """Set a backoff timestamp to avoid hammering a site that is blocking us."""
         self._backoff_until = datetime.now() + timedelta(hours=CLOUDFLARE_BACKOFF_HOURS)
         _LOGGER.warning(
@@ -745,7 +745,7 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
-):
+) -> None:
     """Set up the KeyforSteam sensors from a config entry."""
     _LOGGER.debug("Setting up KeyforSteam sensors for entry: %s", entry.entry_id)
 
@@ -773,7 +773,7 @@ class KeyforSteamBaseEntity(SensorEntity):
         self._attr_has_entity_name = True
 
     @property
-    def available(self):
+    def available(self) -> Any:
         """Return if entity is available."""
         return self._coordinator.last_update_success
 
@@ -794,7 +794,7 @@ class KeyforSteamBaseEntity(SensorEntity):
             ),
         )
 
-    async def async_added_to_hass(self):
+    async def async_added_to_hass(self) -> None:
         """Subscribe to updates."""
         self.async_on_remove(
             self._coordinator.async_add_listener(self.async_write_ha_state)
@@ -817,7 +817,7 @@ class KeyforSteamPriceSensor(KeyforSteamBaseEntity):
         self._attr_unique_id = f"keyforsteam_{coordinator.product_id}_price"
 
     @property
-    def native_unit_of_measurement(self):
+    def native_unit_of_measurement(self) -> Any:
         """Return the unit of measurement based on the currency."""
         if self._coordinator.data:
             currency = self._coordinator.data.get("currency", "EUR")
@@ -825,14 +825,14 @@ class KeyforSteamPriceSensor(KeyforSteamBaseEntity):
         return "€"
 
     @property
-    def native_value(self):
+    def native_value(self) -> Any:
         """Return the lowest price."""
         if self._coordinator.data:
             return self._coordinator.data.get("low_price")
         return None
 
     @property
-    def extra_state_attributes(self):
+    def extra_state_attributes(self) -> Any:
         """Return the state attributes."""
         if not self._coordinator.data:
             return {}
@@ -886,7 +886,7 @@ class KeyforSteamRatingSensor(KeyforSteamBaseEntity):
         self._attr_unique_id = f"keyforsteam_{coordinator.product_id}_rating"
 
     @property
-    def native_value(self):
+    def native_value(self) -> Any:
         """Return the rating."""
         if self._coordinator.data:
             rating_data = self._coordinator.data.get("rating")
@@ -895,7 +895,7 @@ class KeyforSteamRatingSensor(KeyforSteamBaseEntity):
         return None
 
     @property
-    def extra_state_attributes(self):
+    def extra_state_attributes(self) -> Any:
         """Return the state attributes."""
         if not self._coordinator.data:
             return {}
@@ -923,7 +923,7 @@ class KeyforSteamOfferCountSensor(KeyforSteamBaseEntity):
         self._attr_unique_id = f"keyforsteam_{coordinator.product_id}_offer_count"
 
     @property
-    def native_value(self):
+    def native_value(self) -> Any:
         """Return the offer count."""
         if self._coordinator.data:
             return self._coordinator.data.get("offer_count")

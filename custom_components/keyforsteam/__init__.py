@@ -1,3 +1,5 @@
+from typing import Any
+
 """Init file for the KeyforSteam integration."""
 
 import logging
@@ -44,7 +46,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
         KEYFORSTEAM_PRODUCT_URL,
     )
 
-    async def async_get_prices(call) -> ServiceResponse:
+    async def async_get_prices(call: Any) -> ServiceResponse:
         game_name = call.data.get("game_name")
         if not game_name:
             raise vol.Invalid("game_name is required")
