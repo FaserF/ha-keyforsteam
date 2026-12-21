@@ -28,7 +28,7 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 
-from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow, async_cached_lookup
 from .const import (
     ALLKEYSHOP_PRODUCT_URL,
     CONF_ALLOW_ACCOUNTS,
@@ -77,27 +77,29 @@ class KeyforSteamConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
         self._price_checked = None
 
     async def _fetch_games_catalog(self) -> Any:
-        """Fetch games catalog from AllKeyShop API."""
+        """Fetch games catalog from AllKeyShop API with TTL caching."""
         if self._games_cache is not None:
             return self._games_cache
 
-        try:
-            async with aiohttp.ClientSession() as session:
-                async with asyncio.timeout(30):
-                    async with session.get(GAMES_CATALOG_URL) as response:
-                        if response.status == 200:
-                            data = await response.json()
-                            if data.get("status") == "success":
-                                self._games_cache = data.get("games", [])
-                                _LOGGER.debug(
-                                    "Fetched %d games from catalog",
-                                    len(self._games_cache),
-                                )
-                                return self._games_cache
-        except Exception as e:
-            _LOGGER.error("Error fetching games catalog: %s", e)
+        async def _load() -> list[Any]:
+            try:
+                async with aiohttp.ClientSession() as session:
+                    async with asyncio.timeout(30):
+                        async with session.get(GAMES_CATALOG_URL) as response:
+                            if response.status == 200:
+                                data = await response.json()
+                                if data.get("status") == "success":
+                                    games = data.get("games", [])
+                                    _LOGGER.debug("Fetched %d games from catalog", len(games))
+                                    return games
+            except Exception as e:
+                _LOGGER.error("Error fetching games catalog: %s", e)
+            return []
 
-        return []
+        self._games_cache = await async_cached_lookup(
+            self.hass, DOMAIN, "games_catalog", _load, ttl=300.0
+        )
+        return self._games_cache
 
     def _search_games(self, query: str, limit: int = 100) -> list:
         """Search games by name with prioritization."""
