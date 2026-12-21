@@ -129,7 +129,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
                 try:
                     price_float = float(price_val) if price_val is not None else 0.0
-                except (TypeError, ValueError):
+                except TypeError, ValueError:
                     price_float = 0.0
 
                 merchant_name = p.get("merchantName") or merchants.get(
@@ -205,8 +205,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(entry.add_update_listener(async_update_options))
 
     _LOGGER.debug("KeyforSteam entry setup completed successfully.")
-    show_sidebar = bool(entry.options.get('show_in_sidebar', False))
-    entry.async_on_unload(await async_setup_frontend(hass, show_in_sidebar=show_sidebar))
+    show_sidebar = bool(entry.options.get("show_in_sidebar", False))
+    entry.async_on_unload(
+        await async_setup_frontend(hass, show_in_sidebar=show_sidebar)
+    )
     return True
 
 
