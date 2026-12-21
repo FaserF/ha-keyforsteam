@@ -1,10 +1,9 @@
-from typing import Any
-
 """Config flow for KeyforSteam integration."""
 
 import asyncio
 import logging
 import re
+from typing import Any
 
 import aiohttp
 

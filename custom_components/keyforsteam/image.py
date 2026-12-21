@@ -1,8 +1,7 @@
-from typing import Any
-
 """Image entity for KeyforSteam game coverage."""
 
 import logging
+from typing import Any
 
 from homeassistant.components.image import ImageEntity
 from homeassistant.config_entries import ConfigEntry

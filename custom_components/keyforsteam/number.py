@@ -1,8 +1,7 @@
-from typing import Any
-
 """Number entity for KeyforSteam price budget alerts."""
 
 import logging
+from typing import Any
 
 from homeassistant.components.number import NumberMode, RestoreNumber
 from homeassistant.config_entries import ConfigEntry

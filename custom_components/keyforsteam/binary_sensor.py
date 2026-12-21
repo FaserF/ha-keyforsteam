@@ -1,8 +1,7 @@
-from typing import Any
-
 """Binary sensor for KeyforSteam price alerts."""
 
 import logging
+from typing import Any
 
 from homeassistant.components.binary_sensor import BinarySensorEntity
 from homeassistant.config_entries import ConfigEntry

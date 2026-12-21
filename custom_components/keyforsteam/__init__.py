@@ -1,8 +1,7 @@
-from typing import Any
-
 """Init file for the KeyforSteam integration."""
 
 import logging
+from typing import Any
 
 import homeassistant.helpers.config_validation as cv
 from homeassistant.config_entries import ConfigEntry
