@@ -90,7 +90,9 @@ class KeyforSteamConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
                                 data = await response.json()
                                 if data.get("status") == "success":
                                     games = data.get("games", [])
-                                    _LOGGER.debug("Fetched %d games from catalog", len(games))
+                                    _LOGGER.debug(
+                                        "Fetched %d games from catalog", len(games)
+                                    )
                                     return games
             except Exception as e:
                 _LOGGER.error("Error fetching games catalog: %s", e)
