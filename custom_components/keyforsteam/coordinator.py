@@ -12,6 +12,11 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
+try:
+    from homeassistant.helpers.update_coordinator import UpdateFailedUnreachable
+except ImportError:
+    UpdateFailedUnreachable = UpdateFailed  # type: ignore[misc,assignment]
+
 from .const import (
     ALLKEYSHOP_PRODUCT_URL,
     CLOUDFLARE_BACKOFF_HOURS,
@@ -423,6 +428,10 @@ class KeyforSteamDataUpdateCoordinator(
             if isinstance(last_error, Exception)
             else str(last_error)
         )
+        if isinstance(last_error, (TimeoutError, aiohttp.ClientError)):
+            raise UpdateFailedUnreachable(
+                f"Failed to update data after {MAX_RETRIES} attempts. Last error: {last_error_text}"
+            ) from last_error
         raise UpdateFailed(
             f"Failed to update data after {MAX_RETRIES} attempts. Last error: {last_error_text}"
         )
