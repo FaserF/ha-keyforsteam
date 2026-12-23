@@ -713,7 +713,14 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
                     await self._handle_not_found_repair(True)
                     raise UpdateFailed(f"Product page not found: {e}")
             except TimeoutError as e:
-                _LOGGER.error("Timeout fetching URL on attempt %d: %s", attempt, e)
+                err_detail = f"{type(e).__name__}: {e}" if str(e) else type(e).__name__
+                _LOGGER.error(
+                    "Timeout fetching %s on attempt %d/%d: %s",
+                    url,
+                    attempt,
+                    MAX_RETRIES,
+                    err_detail,
+                )
                 last_error = e
             except UpdateFailed:
                 raise  # propagate 404-triggered UpdateFailed immediately
@@ -727,8 +734,15 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
         self.consecutive_failures += 1
         await self._handle_api_repair(True)
 
+        last_error_text = (
+            f"{type(last_error).__name__}: {last_error}"
+            if isinstance(last_error, Exception) and str(last_error)
+            else type(last_error).__name__
+            if isinstance(last_error, Exception)
+            else str(last_error)
+        )
         raise UpdateFailed(
-            f"Failed to update data after {MAX_RETRIES} attempts. Last error: {last_error}"
+            f"Failed to update data after {MAX_RETRIES} attempts. Last error: {last_error_text}"
         )
 
     def _set_cloudflare_backoff(self) -> None:
