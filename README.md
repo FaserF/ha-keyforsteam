@@ -44,7 +44,7 @@ Homeassistant integration to track keyforsteam game prices (`v2.1.6-dev0`)
 - **Type:** `ha-integration`
 - **Repository:** `https://github.com/FaserF/ha-keyforsteam`
 - **HA Domain:** `keyforsteam` (`cloud_polling`)
-- **Detected CLI Flags:** 3 option(s)
+- **Detected CLI Flags:** 18 option(s)
 
 ## 📋 Prerequisites
 

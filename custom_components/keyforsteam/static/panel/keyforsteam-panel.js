@@ -325,62 +325,42 @@ var re = (e, t, n) => (n.configurable = !0, n.enumerable = !0, Reflect.decorate 
 		{
 			id: "documentation-guides",
 			title: "📖 Documentation & Guides",
-			html: "<p>&gt; Browse the interactive documentation UI at <strong><a href=\"https://faserf.github.io/ha-keyforsteam/\" target=\"_blank\" rel=\"noopener noreferrer\">https://faserf.github.io/ha-keyforsteam/</a></strong> — featuring full-text search, dark/light mode, configuration guides, and FAQ.</p>\n<p><a href=\"https://faserf.github.io/ha-keyforsteam/security/\" target=\"_blank\" rel=\"noopener noreferrer\">🛡️ Security</a></p>\n<p><a href=\"https://img.shields.io/github/downloads/FaserF/ha-keyforsteam/latest/keyforsteam.zip?label=Downloads%20(Current%20release\" target=\"_blank\" rel=\"noopener noreferrer\">![Downloads (Current release)</a>&amp;style=for-the-badge)](https://github.com/FaserF/ha-keyforsteam/releases)</p>\n<p>Track game prices from <strong>KeyForSteam</strong> (AllKeyShop) directly in Home Assistant. Get real-time updates on the lowest prices, best deals, and seller information for your favorite games.</p>\n<p>---</p>\n<p>---</p>"
+			html: "<p>&gt; Browse the interactive documentation UI at <strong><a href=\"https://faserf.github.io/ha-keyforsteam/\" target=\"_blank\" rel=\"noopener noreferrer\">https://faserf.github.io/ha-keyforsteam/</a></strong> — featuring full-text search, dark/light mode, configuration guides, and FAQ.</p>\n<p><a href=\"https://faserf.github.io/ha-keyforsteam/security/\" target=\"_blank\" rel=\"noopener noreferrer\">🛡️ Security</a></p>"
 		},
 		{
-			id: "recommended-hardware-ecosystem-links",
-			title: "🔌 Recommended Hardware & Ecosystem Links",
-			html: "<p>| Device / Service | Integration Use Case | Link |</p>\n<p>| :--- | :--- | :--- |</p>\n<p>| <strong>Home Assistant Green &amp; Offizielle Smart-Home-Hardware</strong> | Empfohlene Hardware-Basis für lokale Home Assistant Integrationen | <a href=\"https://fabiseitz.de/go/ha-hardware\" target=\"_blank\" rel=\"noopener noreferrer\">Offizielle Geräte-Seite →</a> |</p>\n<p>| <strong>Home Assistant Connect ZBT-1 (Zigbee / Thread)</strong> | Lokales Zigbee2MQTT, ZHA &amp; Matter-over-Thread Funknetz | <a href=\"https://fabiseitz.de/go/ha-zigbee\" target=\"_blank\" rel=\"noopener noreferrer\">Offizielle Geräte-Seite →</a> |</p>\n<p>---</p>"
+			id: "architecture-overview",
+			title: "🏗️ Architecture Overview",
+			html: "<p>Homeassistant integration to track keyforsteam game prices (<code>v2.1.6-dev0</code>)</p>\n<ul>\n<li><strong>Type:</strong> <code>ha-integration</code></li>\n<li><strong>Repository:</strong> <code>https://github.com/FaserF/ha-keyforsteam</code></li>\n<li><strong>HA Domain:</strong> <code>keyforsteam</code> (<code>cloud_polling</code>)</li>\n<li><strong>Detected CLI Flags:</strong> 18 option(s)</li>\n</ul>"
 		},
 		{
-			id: "features",
-			title: "Features ✨",
-			html: "<ul>\n<li><strong>Game Search</strong>: Easily find and add games using the built-in search with autocomplete.</li>\n<li><strong>Price Tracking</strong>: Monitor the lowest available price for any game in EUR, USD, or GBP.</li>\n<li><strong>Detailed Attributes</strong>: Access seller names, all available offers, product URLs, and ratings.</li>\n<li><strong>Additional Sensors</strong>: Separate entities for <strong>Rating</strong>, <strong>Offer Count</strong>, and <strong>Stock Status</strong>.</li>\n<li><strong>Manual Refresh</strong>: Use the &quot;Update Now&quot; button to trigger an immediate price check.</li>\n<li><strong>HA Repairs Service</strong>: Automatic notification if the API changes or data cannot be fetched (24h failure or 404 Not Found).</li>\n<li><strong>Diagnostics</strong>: Detailed diagnostic information for easier troubleshooting.</li>\n</ul>\n<p>---</p>"
+			id: "prerequisites",
+			title: "📋 Prerequisites",
+			html: "<ul>\n<li>Home Assistant <code>2026.11.0+</code></li>\n<li>HACS / Home Assistant Marketplace (recommended) or manual copy</li>\n</ul>"
 		},
 		{
-			id: "supported-websites",
-			title: "Supported Websites 🌍",
-			html: "<p>This integration supports all localized versions of the AllKeyShop network. It automatically selects the best site based on your currency:</p>\n<p>| Currency | Primary Website | URL |</p>\n<p>|----------|-----------------|-----|</p>\n<p>| <strong>EUR</strong>  | KeyForSteam (DE) | <a href=\"https://www.keyforsteam.de\" target=\"_blank\" rel=\"noopener noreferrer\">keyforsteam.de</a> |</p>\n<p>| <strong>USD</strong>  | AllKeyShop (US) | <a href=\"https://www.allkeyshop.com\" target=\"_blank\" rel=\"noopener noreferrer\">allkeyshop.com</a> |</p>\n<p>| <strong>GBP</strong>  | AllKeyShop (UK) | <a href=\"https://www.allkeyshop.com\" target=\"_blank\" rel=\"noopener noreferrer\">allkeyshop.com</a> |</p>\n<p>*Note: The integration uses JSON-LD structured data from these sites to provide stable price tracking.*</p>\n<p>---</p>"
+			id: "quickstart",
+			title: "🚀 Quickstart",
+			html: "<p>1. Install via <strong>Home Assistant Marketplace (fka HACS)</strong> or copy <code>custom_components/keyforsteam</code> into your HA <code>/config/custom_components/</code>.</p>\n<p>2. Restart Home Assistant.</p>\n<p>3. Go to <strong>Settings → Devices &amp; Services → Add Integration</strong> and select <strong>KeyforSteam (AllKeyShop)</strong>.</p>"
 		},
 		{
 			id: "configuration",
-			title: "Configuration ⚙️",
-			html: "<p>1. Navigate to <strong>Settings</strong> -&gt; <strong>Devices &amp; Services</strong>.</p>\n<p>2. Click <strong>Add Integration</strong>.</p>\n<p>3. Search for <strong>KeyForSteam</strong>.</p>\n<p>4. <strong>Step 1</strong>: Enter the name of the game (e.g., &quot;Grand Theft Auto V&quot;).</p>\n<p>5. <strong>Step 2</strong>: Select the correct game from the dropdown, choose your preferred currency, and configure options.</p>\n<h4>Ignore Unrealistic Prices 🛡️</h4>\n<p>Key reseller websites sometimes contain dummy or placeholder prices (e.g. <code>0.02€</code> or preorder deposits). To prevent these from skewing your statistics, the <strong>&quot;Ignore unrealistic prices&quot;</strong> option is enabled by default:</p>\n<ul>\n<li><strong>Absolute Floor</strong>: Filters out all price offers below <code>0.80€</code> (or equivalent USD/GBP).</li>\n<li><strong>Outlier Detection</strong>: Discards the lowest price if it is <strong>70% or more cheaper</strong> than the second cheapest price (indicating a massive drop/outlier).</li>\n<li><strong>Configuration</strong>: This can be enabled/disabled during the setup flow or adjusted at any time in the integration's <strong>Configure</strong> (Options Flow) menu.</li>\n</ul>\n<p>---</p>"
+			title: "⚙️ Configuration",
+			html: "<p>| Key | Scope | Type | Description |</p>\n<p>| :--- | :--- | :--- | :--- |</p>\n<p>| <code>game_query</code> | <code>config:user</code> | <code>string/auto</code> | Game Name |</p>\n<p>| <code>game_selection</code> | <code>config:select</code> | <code>string/auto</code> | Game |</p>\n<p>| <code>currency</code> | <code>config:select, options:init</code> | <code>string/auto</code> | Currency |</p>\n<p>| <code>allow_accounts</code> | <code>config:select, options:init</code> | <code>string/auto</code> | Include Accounts/Logins (often cheaper, not a key) |</p>\n<p>| <code>ignore_unrealistic_prices</code> | <code>config:select, options:init</code> | <code>string/auto</code> | Ignore unrealistic prices (ignore &lt;0.80€ or &gt;70% price drops) |</p>\n<p>| <code>payment_method</code> | <code>config:select, options:init</code> | <code>string/auto</code> | Payment Method (price comparison) |</p>\n<p>| <code>privacy_accepted</code> | <code>config:privacy</code> | <code>string/auto</code> | I understand and accept this data processing |</p>\n<p>| <code>price_alert_threshold</code> | <code>options:init</code> | <code>option</code> | Price Alert Threshold |</p>\n<p>| <code>update_interval</code> | <code>options:init</code> | <code>option</code> | Update Interval (hours) |</p>"
 		},
 		{
-			id: "entity-details",
-			title: "Entity Details 📊",
-			html: "<h4>Main Sensor (<code>sensor.keyforsteam_&lt;game&gt;_price</code>)</h4>\n<ul>\n<li><strong>State</strong>: Lowest current price.</li>\n<li><strong>Attributes</strong>:</li>\n</ul>\n<p>  - <code>low_price</code>: Current cheapest price.</p>\n<p>  - <code>best_seller</code>: Name of the store offering the lowest price.</p>\n<p>  - <code>offer_count</code>: Total number of stores selling the game.</p>\n<p>  - <code>rating</code>: Average user rating of the game.</p>\n<p>  - <code>top_offers</code>: List of the top 5 cheapest deals.</p>\n<p>  - <code>product_url</code>: Direct link to the price comparison page.</p>\n<h4>Rating Sensor (<code>sensor.keyforsteam_&lt;game&gt;_rating</code>)</h4>\n<ul>\n<li><strong>State</strong>: Average user rating (e.g., 4.5).</li>\n<li><strong>Attributes</strong>: <code>rating_count</code>.</li>\n</ul>\n<h4>Offer Count Sensor (<code>sensor.keyforsteam_&lt;game&gt;_offer_count</code>)</h4>\n<ul>\n<li><strong>State</strong>: Number of stores selling the game.</li>\n</ul>\n<h4>Stock Status (<code>binary_sensor.keyforsteam_&lt;game&gt;_stock</code>)</h4>\n<ul>\n<li><strong>State</strong>: <code>on</code> if at least one offer is available.</li>\n</ul>\n<h4>Price Alert (<code>binary_sensor.keyforsteam_&lt;game&gt;_price_alert</code>)</h4>\n<ul>\n<li><strong>State</strong>: <code>on</code> if price is below the threshold set in integration options.</li>\n<li><strong>Configuration</strong>: Set the threshold in the integration's <strong>Configure</strong> menu.</li>\n</ul>\n<h4>Image Entity (<code>image.keyforsteam_&lt;game&gt;_game_image</code>)</h4>\n<ul>\n<li><strong>State</strong>: Displays the cover image of the game.</li>\n</ul>\n<h4>Budget Limit (<code>number.keyforsteam_&lt;game&gt;_budget_limit</code>)</h4>\n<ul>\n<li><strong>State</strong>: Persistent slider representing your personal budget threshold for purchasing the game.</li>\n</ul>\n<h4>Price Drop Event (<code>event.keyforsteam_&lt;game&gt;_price_drop_event</code>)</h4>\n<ul>\n<li><strong>Fires</strong>: When the lowest price decreases.</li>\n<li><strong>Event Data</strong>: <code>previous_price</code>, <code>current_price</code>, <code>difference</code>.</li>\n</ul>\n<h4>Update Button (<code>button.keyforsteam_&lt;game&gt;_update</code>)</h4>\n<ul>\n<li><strong>Action</strong>: Immediately refresh the game data.</li>\n</ul>\n<p>---</p>"
+			id: "services-endpoints",
+			title: "🔌 Services & Endpoints",
+			html: "<p><strong>Home Assistant Services:</strong> <code>keyforsteam.get_prices</code></p>"
 		},
 		{
-			id: "integration-actions",
-			title: "Integration Actions ⚡",
-			html: "<h4><code>keyforsteam.get_prices</code></h4>\n<p>Fetch top prices dynamically for any game without requiring persistent sensors.</p>\n<ul>\n<li><strong>Arguments</strong>: <code>game_name</code> (e.g., <code>&quot;Elden Ring&quot;</code>)</li>\n<li><strong>Returns</strong>:</li>\n</ul>\n<p>  - <code>game_name</code>: The catalog match.</p>\n<p>  - <code>url</code>: The comparison page URL.</p>\n<p>  - <code>best_price</code>: The overall lowest price.</p>\n<p>  - <code>offers</code>: List of the top 5 deals.</p>\n<p>---</p>"
-		},
-		{
-			id: "assist-sprachsteuerung",
-			title: "Assist Sprachsteuerung 🗣️",
-			html: "<p>Um Spielepreise per Sprachbefehl abzufragen, füge folgendes zu deiner <code>/config/configuration.yaml</code> hinzu:</p>\n<pre><code>\nintent_script:\n  GetKeyForSteamPrice:\n    speech:\n      text: &quot;Das Spiel {{ game }} kostet aktuell {{ states('sensor.keyforsteam_' ~ game | lower | replace(' ', '_') ~ '_price') }} Euro.&quot;\n</code></pre>\n<p>Füge dann in <code>/config/custom_sentences/de/keyforsteam.yaml</code> folgendes ein:</p>\n<pre><code>\nlanguage: &quot;de&quot;\nintents:\n  GetKeyForSteamPrice:\n    data:\n      - sentences:\n          - &quot;wie viel kostet {game}&quot;\n          - &quot;was kostet {game}&quot;\n</code></pre>\n<p>---</p>"
-		},
-		{
-			id: "data-source-api",
-			title: "Data Source & API 🛠️",
-			html: "<p>This integration uses a combination of two reliable methods to provide up-to-date gaming data:</p>\n<h4>1. Game Search API</h4>\n<p>For the initial search and autocomplete during setup, the integration accesses the <strong>AllKeyShop Catalog API</strong>:</p>\n<ul>\n<li><strong>Endpoint</strong>: <code>https://www.allkeyshop.com/api/v2/vaks.php?action=gameNames</code></li>\n<li><strong>Data</strong>: A comprehensive list of over 195,000 games with their unique IDs and standard names.</li>\n<li><strong>Search Optimization</strong>: The integration uses a custom scoring system to prioritize base games over DLCs and Map Packs.</li>\n</ul>\n<h4>2. Live Price Extraction (JSON-LD)</h4>\n<p>To avoid unstable web scraping and ensure high data accuracy, the integration extracts structured <strong>JSON-LD (Schema.org)</strong> data directly from the product pages:</p>\n<ul>\n<li><strong>How it works</strong>: Every product page contains a hidden <code>&lt;script type=&quot;application/ld+json&quot;&gt;</code> block that contains the official product metadata (ID, Price, Seller, Availability).</li>\n<li><strong>Stability</strong>: This is a standard format used for search engine optimization (SEO), making it much more stable than parsing HTML elements.</li>\n<li><strong>Auto-Selection</strong>: The integration automatically chooses the best website based on your configured currency (see [Supported Websites](#supported-websites-🌍)).</li>\n</ul>\n<p>---</p>"
-		},
-		{
-			id: "automation-examples",
-			title: "Automation Examples 🤖",
-			html: "<p>&lt;details&gt;</p>\n<p>&lt;summary&gt;&lt;b&gt;1. Notify when price drops below target&lt;/b&gt;&lt;/summary&gt;</p>\n<pre><code>\nalias: &quot;Game Price Drop: Call of Duty&quot;\ntrigger:\n  - platform: state\n    entity_id: binary_sensor.keyforsteam_call_of_duty_black_ops_6_price_alert\n    to: &quot;on&quot;\naction:\n  - service: notify.mobile_app_your_phone\n    data:\n      title: &quot;🔥 Deal Alert: Black Ops 6&quot;\n      message: &gt;\n        The price for Black Ops 6 has dropped to {{ states('sensor.keyforsteam_call_of_duty_black_ops_6_price') }}€!\n        Cheapest seller: {{ state_attr('sensor.keyforsteam_call_of_duty_black_ops_6_price', 'best_seller') }}\n      data:\n        url: &quot;{{ state_attr('sensor.keyforsteam_call_of_duty_black_ops_6_price', 'product_url') }}&quot;\n</code></pre>\n<p>&lt;/details&gt;</p>\n<p>&lt;details&gt;</p>\n<p>&lt;summary&gt;&lt;b&gt;2. Daily Price Summary&lt;/b&gt;&lt;/summary&gt;</p>\n<pre><code>\nalias: &quot;Daily Gaming Deals Summary&quot;\ntrigger:\n  - platform: time\n    at: &quot;10:00:00&quot;\naction:\n  - service: notify.persistent_notification\n    data:\n      title: &quot;Morning Price Check&quot;\n      message: &gt;\n        GTA V: {{ states('sensor.keyforsteam_grand_theft_auto_v_price') }}€\n        Elden Ring: {{ states('sensor.keyforsteam_elden_ring_price') }}€\n        Factorio: {{ states('sensor.keyforsteam_factorio_price') }}€\n</code></pre>\n<p>&lt;/details&gt;</p>\n<p>&lt;details&gt;</p>\n<p>&lt;summary&gt;&lt;b&gt;3. Change Light Color when a Deal is Active&lt;/b&gt;&lt;/summary&gt;</p>\n<pre><code>\nalias: &quot;Gaming Deal Visual Alert&quot;\ntrigger:\n  - platform: state\n    entity_id:\n      - binary_sensor.keyforsteam_game1_price_alert\n      - binary_sensor.keyforsteam_game2_price_alert\n    to: &quot;on&quot;\naction:\n  - service: light.turn_on\n    target:\n      entity_id: light.office_desk\n    data:\n      color_name: green\n      brightness: 255\n</code></pre>\n<p>&lt;/details&gt;</p>\n<p>---</p>"
+			id: "automatic-faserf-ecosystem-connectors",
+			title: "🔗 Automatic FaserF Ecosystem Connectors",
+			html: "<p>| Connector | Protocol | Integration |</p>\n<p>| :--- | :--- | :--- |</p>\n<p>| <strong>Home Assistant Supervisor / Core</strong> | <code>native</code> | Standardized <code>faserf-ha-templates</code> / <code>faserf-addon-sdk</code> lifecycle &amp; repairs |</p>"
 		},
 		{
 			id: "troubleshooting",
-			title: "Troubleshooting 🔍",
-			html: "<p>If the sensor shows &quot;Unknown&quot; or hasn't updated in a while:</p>\n<p>1. Enable debug logging in <code>configuration.yaml</code>:</p>\n<p>   ```yaml</p>\n<p>   logger:</p>\n<p>     default: info</p>\n<p>     logs:</p>\n<p>       custom_components.keyforsteam: debug</p>\n<p>   ```</p>\n<p>2. Check the logs under <strong>System</strong> -&gt; <strong>Logs</strong>.</p>\n<p>3. If errors persist for 24h, check the <strong>Repairs</strong> section for a known API issue notification.</p>\n<p>---</p>"
-		},
-		{
-			id: "disclaimer",
-			title: "Disclaimer ⚖️",
-			html: "<p>This integration is not an official product of AllKeyShop or KeyForSteam. It uses publicly available data provided for search engines. Please respect the terms of service of the website.</p>"
+			title: "🛠️ Troubleshooting",
+			html: "<ul>\n<li><code>cannot_connect</code>: Unable to connect to the price tracking service.</li>\n<li><code>invalid_auth</code>: Invalid authentication credentials.</li>\n<li><code>invalid_selection</code>: Invalid game selection. Please try again.</li>\n<li><code>invalid_url</code>: Invalid URL format.</li>\n<li><code>no_games_found</code>: No games found matching your search. Please try a different search term.</li>\n<li><code>no_prices_warning</code>: Warning: No prices found for this game. It might be unreleased or out of stock. 0.00€ will be used until prices are available. Click submit again to proceed.</li>\n<li><code>no_results</code>: No matching results found. Please adjust your search.</li>\n<li><code>privacy_required</code>: Please confirm the data processing notice to continue.</li>\n<li><code>required</code>: This field is required.</li>\n<li><code>timeout</code>: Connection timed out. Please try again.</li>\n<li><code>unknown</code>: Unexpected error occurred.</li>\n</ul>"
 		},
 		{
 			id: "installation",
@@ -442,10 +422,14 @@ var re = (e, t, n) => (n.configurable = !0, n.enumerable = !0, Reflect.decorate 
 				description: "Choose the game from the search results and select your preferred currency."
 			},
 			privacy: {
-				data: { privacy_accepted: "I understand and accept this data processing" },
+				data: {
+					privacy_accepted: "I understand and accept this data processing",
+					sentinel_issues_opt_in: "Optional: Share redacted error & diagnostic reports via HA Sentinel",
+					sentinel_analytics_opt_in: "Optional: Share anonymous usage counters via HA Sentinel"
+				},
 				dataDescriptions: {},
 				title: "Data Processing & Privacy",
-				description: "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **External APIs / Data sources:** {external_apis}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}"
+				description: "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **External APIs / Data sources:** {external_apis}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}\n\n{sentinel_status_hint}"
 			},
 			init: {
 				data: {
@@ -472,6 +456,8 @@ var re = (e, t, n) => (n.configurable = !0, n.enumerable = !0, Reflect.decorate 
 			ignore_unrealistic_prices: "Ignore unrealistic prices",
 			payment_method: "Payment Method",
 			privacy_accepted: "I understand and accept this data processing",
+			sentinel_issues_opt_in: "Optional: Share redacted error & diagnostic reports via HA Sentinel",
+			sentinel_analytics_opt_in: "Optional: Share anonymous usage counters via HA Sentinel",
 			price_alert_threshold: "Price Alert Threshold",
 			update_interval: "Update Interval (hours)"
 		},
