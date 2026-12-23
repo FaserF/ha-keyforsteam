@@ -44,7 +44,7 @@ Homeassistant integration to track keyforsteam game prices (`v2.1.6-dev0`)
 - **Type:** `ha-integration`
 - **Repository:** `https://github.com/FaserF/ha-keyforsteam`
 - **HA Domain:** `keyforsteam` (`cloud_polling`)
-- **Detected CLI Flags:** 18 option(s)
+- **Detected CLI Flags:** 3 option(s)
 
 ## 📋 Prerequisites
 
@@ -68,6 +68,8 @@ Homeassistant integration to track keyforsteam game prices (`v2.1.6-dev0`)
 | `ignore_unrealistic_prices` | `config:select, options:init` | `string/auto` | Ignore unrealistic prices (ignore <0.80€ or >70% price drops) |
 | `payment_method` | `config:select, options:init` | `string/auto` | Payment Method (price comparison) |
 | `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `sentinel_issues_opt_in` | `config:privacy` | `string/auto` | Optional: Share redacted error & diagnostic reports via HA Sentinel |
+| `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 | `price_alert_threshold` | `options:init` | `option` | Price Alert Threshold |
 | `update_interval` | `options:init` | `option` | Update Interval (hours) |
 
