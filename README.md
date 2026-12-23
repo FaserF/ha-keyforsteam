@@ -35,272 +35,67 @@ Homeassistant integration to track keyforsteam game prices
 [🛡️ Security](https://faserf.github.io/ha-keyforsteam/security/)
 <!-- readme:docs-end -->
 
-<!-- readme:custom-start -->
-[![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-keyforsteam/latest/keyforsteam.zip?label=Downloads%20(Current%20release)&style=for-the-badge)](https://github.com/FaserF/ha-keyforsteam/releases)
-<!-- ha-marketplace:exclude-end -->
+<!-- readme:auto-start -->
 
-Track game prices from **KeyForSteam** (AllKeyShop) directly in Home Assistant. Get real-time updates on the lowest prices, best deals, and seller information for your favorite games.
+## 🏗️ Architecture Overview
 
----
+Homeassistant integration to track keyforsteam game prices (`v2.1.6-dev0`)
 
----
+- **Type:** `ha-integration`
+- **Repository:** `https://github.com/FaserF/ha-keyforsteam`
+- **HA Domain:** `keyforsteam` (`cloud_polling`)
+- **Detected CLI Flags:** 3 option(s)
 
-## 🔌 Recommended Hardware & Ecosystem Links
+## 📋 Prerequisites
 
-| Device / Service | Integration Use Case | Link |
+- Home Assistant `2026.11.0+`
+- HACS / Home Assistant Marketplace (recommended) or manual copy
+
+## 🚀 Quickstart
+
+1. Install via **Home Assistant Marketplace (fka HACS)** or copy `custom_components/keyforsteam` into your HA `/config/custom_components/`.
+2. Restart Home Assistant.
+3. Go to **Settings → Devices & Services → Add Integration** and select **KeyforSteam (AllKeyShop)**.
+
+## ⚙️ Configuration
+
+| Key | Scope | Type | Description |
+| :--- | :--- | :--- | :--- |
+| `game_query` | `config:user` | `string/auto` | Game Name |
+| `game_selection` | `config:select` | `string/auto` | Game |
+| `currency` | `config:select, options:init` | `string/auto` | Currency |
+| `allow_accounts` | `config:select, options:init` | `string/auto` | Include Accounts/Logins (often cheaper, not a key) |
+| `ignore_unrealistic_prices` | `config:select, options:init` | `string/auto` | Ignore unrealistic prices (ignore <0.80€ or >70% price drops) |
+| `payment_method` | `config:select, options:init` | `string/auto` | Payment Method (price comparison) |
+| `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `price_alert_threshold` | `options:init` | `option` | Price Alert Threshold |
+| `update_interval` | `options:init` | `option` | Update Interval (hours) |
+
+## 🔌 Services & Endpoints
+
+**Home Assistant Services:** `keyforsteam.get_prices`
+
+## 🔗 Automatic FaserF Ecosystem Connectors
+
+| Connector | Protocol | Integration |
 | :--- | :--- | :--- |
-| **Home Assistant Green & Offizielle Smart-Home-Hardware** | Empfohlene Hardware-Basis für lokale Home Assistant Integrationen | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-hardware) |
-| **Home Assistant Connect ZBT-1 (Zigbee / Thread)** | Lokales Zigbee2MQTT, ZHA & Matter-over-Thread Funknetz | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-zigbee) |
-
----
-
-## Features ✨
-
-- **Game Search**: Easily find and add games using the built-in search with autocomplete.
-- **Price Tracking**: Monitor the lowest available price for any game in EUR, USD, or GBP.
-- **Detailed Attributes**: Access seller names, all available offers, product URLs, and ratings.
-- **Additional Sensors**: Separate entities for **Rating**, **Offer Count**, and **Stock Status**.
-- **Manual Refresh**: Use the "Update Now" button to trigger an immediate price check.
-- **HA Repairs Service**: Automatic notification if the API changes or data cannot be fetched (24h failure or 404 Not Found).
-- **Diagnostics**: Detailed diagnostic information for easier troubleshooting.
-
----
-
-## Supported Websites 🌍
-
-This integration supports all localized versions of the AllKeyShop network. It automatically selects the best site based on your currency:
-
-| Currency | Primary Website | URL |
-|----------|-----------------|-----|
-| **EUR**  | KeyForSteam (DE) | [keyforsteam.de](https://www.keyforsteam.de) |
-| **USD**  | AllKeyShop (US) | [allkeyshop.com](https://www.allkeyshop.com) |
-| **GBP**  | AllKeyShop (UK) | [allkeyshop.com](https://www.allkeyshop.com) |
-
-*Note: The integration uses JSON-LD structured data from these sites to provide stable price tracking.*
-
----
-
-<!-- ha-marketplace:exclude-start -->
-## Configuration ⚙️
-
-1. Navigate to **Settings** -> **Devices & Services**.
-2. Click **Add Integration**.
-3. Search for **KeyForSteam**.
-4. **Step 1**: Enter the name of the game (e.g., "Grand Theft Auto V").
-5. **Step 2**: Select the correct game from the dropdown, choose your preferred currency, and configure options.
-
-### Ignore Unrealistic Prices 🛡️
-
-Key reseller websites sometimes contain dummy or placeholder prices (e.g. `0.02€` or preorder deposits). To prevent these from skewing your statistics, the **"Ignore unrealistic prices"** option is enabled by default:
-
-- **Absolute Floor**: Filters out all price offers below `0.80€` (or equivalent USD/GBP).
-- **Outlier Detection**: Discards the lowest price if it is **70% or more cheaper** than the second cheapest price (indicating a massive drop/outlier).
-- **Configuration**: This can be enabled/disabled during the setup flow or adjusted at any time in the integration's **Configure** (Options Flow) menu.
-
----
-
-## Entity Details 📊
-
-### Main Sensor (`sensor.keyforsteam_<game>_price`)
-
-- **State**: Lowest current price.
-- **Attributes**:
-  - `low_price`: Current cheapest price.
-  - `best_seller`: Name of the store offering the lowest price.
-  - `offer_count`: Total number of stores selling the game.
-  - `rating`: Average user rating of the game.
-  - `top_offers`: List of the top 5 cheapest deals.
-  - `product_url`: Direct link to the price comparison page.
-
-### Rating Sensor (`sensor.keyforsteam_<game>_rating`)
-
-- **State**: Average user rating (e.g., 4.5).
-- **Attributes**: `rating_count`.
-
-### Offer Count Sensor (`sensor.keyforsteam_<game>_offer_count`)
-
-- **State**: Number of stores selling the game.
-
-### Stock Status (`binary_sensor.keyforsteam_<game>_stock`)
-
-- **State**: `on` if at least one offer is available.
-
-### Price Alert (`binary_sensor.keyforsteam_<game>_price_alert`)
-
-- **State**: `on` if price is below the threshold set in integration options.
-- **Configuration**: Set the threshold in the integration's **Configure** menu.
-
-### Image Entity (`image.keyforsteam_<game>_game_image`)
-
-- **State**: Displays the cover image of the game.
-
-### Budget Limit (`number.keyforsteam_<game>_budget_limit`)
-
-- **State**: Persistent slider representing your personal budget threshold for purchasing the game.
-
-### Price Drop Event (`event.keyforsteam_<game>_price_drop_event`)
-
-- **Fires**: When the lowest price decreases.
-- **Event Data**: `previous_price`, `current_price`, `difference`.
-
-### Update Button (`button.keyforsteam_<game>_update`)
-
-- **Action**: Immediately refresh the game data.
-
----
-
-## Integration Actions ⚡
-
-### `keyforsteam.get_prices`
-
-Fetch top prices dynamically for any game without requiring persistent sensors.
-
-- **Arguments**: `game_name` (e.g., `"Elden Ring"`)
-- **Returns**:
-  - `game_name`: The catalog match.
-  - `url`: The comparison page URL.
-  - `best_price`: The overall lowest price.
-  - `offers`: List of the top 5 deals.
-
----
-
-## Assist Sprachsteuerung 🗣️
-
-Um Spielepreise per Sprachbefehl abzufragen, füge folgendes zu deiner `/config/configuration.yaml` hinzu:
-
-```yaml
-intent_script:
-  GetKeyForSteamPrice:
-    speech:
-      text: "Das Spiel {{ game }} kostet aktuell {{ states('sensor.keyforsteam_' ~ game | lower | replace(' ', '_') ~ '_price') }} Euro."
-```
-
-Füge dann in `/config/custom_sentences/de/keyforsteam.yaml` folgendes ein:
-
-```yaml
-language: "de"
-intents:
-  GetKeyForSteamPrice:
-    data:
-      - sentences:
-          - "wie viel kostet {game}"
-          - "was kostet {game}"
-```
-
----
-
-## Data Source & API 🛠️
-
-This integration uses a combination of two reliable methods to provide up-to-date gaming data:
-
-### 1. Game Search API
-
-For the initial search and autocomplete during setup, the integration accesses the **AllKeyShop Catalog API**:
-
-- **Endpoint**: `https://www.allkeyshop.com/api/v2/vaks.php?action=gameNames`
-- **Data**: A comprehensive list of over 195,000 games with their unique IDs and standard names.
-- **Search Optimization**: The integration uses a custom scoring system to prioritize base games over DLCs and Map Packs.
-
-### 2. Live Price Extraction (JSON-LD)
-
-To avoid unstable web scraping and ensure high data accuracy, the integration extracts structured **JSON-LD (Schema.org)** data directly from the product pages:
-
-- **How it works**: Every product page contains a hidden `<script type="application/ld+json">` block that contains the official product metadata (ID, Price, Seller, Availability).
-- **Stability**: This is a standard format used for search engine optimization (SEO), making it much more stable than parsing HTML elements.
-- **Auto-Selection**: The integration automatically chooses the best website based on your configured currency (see [Supported Websites](#supported-websites-🌍)).
-
----
-
-## Automation Examples 🤖
-
-<details>
-<summary><b>1. Notify when price drops below target</b></summary>
-
-```yaml
-alias: "Game Price Drop: Call of Duty"
-trigger:
-  - platform: state
-    entity_id: binary_sensor.keyforsteam_call_of_duty_black_ops_6_price_alert
-    to: "on"
-action:
-  - service: notify.mobile_app_your_phone
-    data:
-      title: "🔥 Deal Alert: Black Ops 6"
-      message: >
-        The price for Black Ops 6 has dropped to {{ states('sensor.keyforsteam_call_of_duty_black_ops_6_price') }}€!
-        Cheapest seller: {{ state_attr('sensor.keyforsteam_call_of_duty_black_ops_6_price', 'best_seller') }}
-      data:
-        url: "{{ state_attr('sensor.keyforsteam_call_of_duty_black_ops_6_price', 'product_url') }}"
-```
-
-</details>
-
-<details>
-<summary><b>2. Daily Price Summary</b></summary>
-
-```yaml
-alias: "Daily Gaming Deals Summary"
-trigger:
-  - platform: time
-    at: "10:00:00"
-action:
-  - service: notify.persistent_notification
-    data:
-      title: "Morning Price Check"
-      message: >
-        GTA V: {{ states('sensor.keyforsteam_grand_theft_auto_v_price') }}€
-        Elden Ring: {{ states('sensor.keyforsteam_elden_ring_price') }}€
-        Factorio: {{ states('sensor.keyforsteam_factorio_price') }}€
-```
-
-</details>
-
-<details>
-<summary><b>3. Change Light Color when a Deal is Active</b></summary>
-
-```yaml
-alias: "Gaming Deal Visual Alert"
-trigger:
-  - platform: state
-    entity_id:
-      - binary_sensor.keyforsteam_game1_price_alert
-      - binary_sensor.keyforsteam_game2_price_alert
-    to: "on"
-action:
-  - service: light.turn_on
-    target:
-      entity_id: light.office_desk
-    data:
-      color_name: green
-      brightness: 255
-```
-
-</details>
-
----
-
-## Troubleshooting 🔍
-
-If the sensor shows "Unknown" or hasn't updated in a while:
-
-1. Enable debug logging in `configuration.yaml`:
-
-   ```yaml
-   logger:
-     default: info
-     logs:
-       custom_components.keyforsteam: debug
-   ```
-
-2. Check the logs under **System** -> **Logs**.
-3. If errors persist for 24h, check the **Repairs** section for a known API issue notification.
-
----
-
-## Disclaimer ⚖️
-
-This integration is not an official product of AllKeyShop or KeyForSteam. It uses publicly available data provided for search engines. Please respect the terms of service of the website.
-<!-- readme:custom-end -->
+| **Home Assistant Supervisor / Core** | `native` | Standardized `faserf-ha-templates` / `faserf-addon-sdk` lifecycle & repairs |
+
+## 🛠️ Troubleshooting
+
+- `cannot_connect`: Unable to connect to the price tracking service.
+- `invalid_auth`: Invalid authentication credentials.
+- `invalid_selection`: Invalid game selection. Please try again.
+- `invalid_url`: Invalid URL format.
+- `no_games_found`: No games found matching your search. Please try a different search term.
+- `no_prices_warning`: Warning: No prices found for this game. It might be unreleased or out of stock. 0.00€ will be used until prices are available. Click submit again to proceed.
+- `no_results`: No matching results found. Please adjust your search.
+- `privacy_required`: Please confirm the data processing notice to continue.
+- `required`: This field is required.
+- `timeout`: Connection timed out. Please try again.
+- `unknown`: Unexpected error occurred.
+
+<!-- readme:auto-end -->
 
 <!-- readme:install-start -->
 <!-- ha-marketplace:exclude-start -->
