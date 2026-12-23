@@ -589,7 +589,8 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
             )
 
             try:
-                async with asyncio.timeout(15):
+                req_timeout = 15 + (attempt - 1) * 10
+                async with asyncio.timeout(req_timeout):
                     async with session.get(url, headers=headers) as response:
                         _LOGGER.debug("Response status: %d", response.status)
 
@@ -713,15 +714,21 @@ class KeyforSteamDataUpdateCoordinator(DataUpdateCoordinator):
                     await self._handle_not_found_repair(True)
                     raise UpdateFailed(f"Product page not found: {e}")
             except TimeoutError as e:
+                req_timeout = 15 + (attempt - 1) * 10
                 err_detail = f"{type(e).__name__}: {e}" if str(e) else type(e).__name__
-                _LOGGER.error(
-                    "Timeout fetching %s on attempt %d/%d: %s",
+                _LOGGER.warning(
+                    "Timeout fetching %s on attempt %d/%d after %ds: %s",
                     url,
                     attempt,
                     MAX_RETRIES,
+                    req_timeout,
                     err_detail,
                 )
-                last_error = e
+                last_error = TimeoutError(
+                    f"Request timed out after {req_timeout}s ({url})"
+                )
+                if attempt < MAX_RETRIES:
+                    await asyncio.sleep(min(2**attempt, 10))
             except UpdateFailed:
                 raise  # propagate 404-triggered UpdateFailed immediately
             except Exception as e:
