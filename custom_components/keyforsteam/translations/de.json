@@ -155,6 +155,17 @@
     "product_not_found": {
       "title": "KeyforSteam Produkt nicht gefunden",
       "description": "Das Produkt {product_name} wurde auf KeyforSteam nicht gefunden (404 Fehler). Dies kann daran liegen, dass das Spiel entfernt wurde oder die URL sich geändert hat.\n\nBitte konfiguriere die Integration neu oder melde dieses Problem, falls es weiterhin besteht: {issue_url}"
+    },
+    "restart_required": {
+      "title": "Neustart erforderlich für Update von {domain}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Home Assistant neu starten",
+            "description": "{domain} wurde auf {version} aktualisiert. Bestätige, um Home Assistant jetzt neu zu starten."
+          }
+        }
+      }
     }
   }
 }

@@ -21,6 +21,7 @@ PLATFORMS = [
     "image",
     "event",
     "number",
+    Platform.UPDATE,
 ]
 
 
