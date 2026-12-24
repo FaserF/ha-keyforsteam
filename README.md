@@ -1,14 +1,14 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=KeyforSteam%20%28AllKeyShop%29&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=Homeassistant%20integration%20to%20track%20keyforsteam%20game%20prices&descAlignY=68&descSize=18" alt="KeyforSteam (AllKeyShop) Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/ha-keyforsteam" alt="KeyforSteam (AllKeyShop) Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # KeyforSteam (AllKeyShop)
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/ha-keyforsteam/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-keyforsteam/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/ha-keyforsteam/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/ha-keyforsteam/actions/workflows/ci.yml)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-keyforsteam/latest/keyforsteam.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-keyforsteam/releases)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-keyforsteam?style=flat-square)](https://github.com/FaserF/ha-keyforsteam/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-keyforsteam.svg?style=flat-square)](LICENSE)
@@ -21,10 +21,7 @@ Homeassistant integration to track keyforsteam game prices
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Docs](https://faserf.github.io/ha-keyforsteam/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-keyforsteam/issues) |
-| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Docs](https://faserf.github.io/ha-keyforsteam/) · [✨ Features](#-features) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-keyforsteam/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
