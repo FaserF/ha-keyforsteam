@@ -9,39 +9,36 @@
 
 <!-- ha-marketplace:exclude-start -->
 [![CI](https://img.shields.io/github/actions/workflow/status/FaserF/ha-keyforsteam/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/ha-keyforsteam/actions/workflows/ci.yml)
-[![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-keyforsteam/latest/keyforsteam.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-keyforsteam/releases)
+[![Downloads](https://img.shields.io/github/downloads/FaserF/ha-keyforsteam/latest/keyforsteam.zip?label=Downloads&style=flat-square)](https://github.com/FaserF/ha-keyforsteam/releases)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-keyforsteam?style=flat-square)](https://github.com/FaserF/ha-keyforsteam/releases)
-[![License](https://img.shields.io/github/license/FaserF/ha-keyforsteam.svg?style=flat-square)](LICENSE)
-[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-keyforsteam&category=integration)
+[![License](https://img.shields.io/github/license/FaserF/ha-keyforsteam?style=flat-square)](LICENSE)
+[![Home Assistant Marketplace](https://img.shields.io/badge/HA-Marketplace-blue?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-keyforsteam&category=integration)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=keyforsteam)
-[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-keyforsteam/)
+[![Documentation](https://img.shields.io/badge/docs-Documentation-blue?style=flat-square)](https://faserf.github.io/ha-keyforsteam/)
 <!-- ha-marketplace:exclude-end -->
 
 Homeassistant integration to track keyforsteam game prices
 
 ## 🧭 Quick Links
 
-[📖 Docs](https://faserf.github.io/ha-keyforsteam/) · [✨ Features](#-features) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-keyforsteam/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
+[📖 Docs](https://faserf.github.io/ha-keyforsteam/) · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-keyforsteam/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
 ## 📖 Website, Live Demo & Documentation
 
-> Explore the website & interactive documentation at **[https://faserf.github.io/ha-keyforsteam/](https://faserf.github.io/ha-keyforsteam/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Explore the documentation at **[https://faserf.github.io/ha-keyforsteam/](https://faserf.github.io/ha-keyforsteam/)** — configuration guides, usage examples, and troubleshooting.
 
 [🛡️ Security](https://faserf.github.io/ha-keyforsteam/security/)
 <!-- readme:docs-end -->
 
 <!-- readme:auto-start -->
 
-## 🏗️ Architecture Overview
+## 🏗️ Overview
 
-Homeassistant integration to track keyforsteam game prices (`v2.1.6-dev0`)
+Homeassistant integration to track keyforsteam game prices
 
-- **Type:** `ha-integration`
-- **Repository:** `https://github.com/FaserF/ha-keyforsteam`
-- **HA Domain:** `keyforsteam` (`cloud_polling`)
-- **Detected CLI Flags:** 3 option(s)
+- **Home Assistant Domain:** `keyforsteam` (`cloud_polling`)
 
 ## 📋 Prerequisites
 
@@ -50,7 +47,7 @@ Homeassistant integration to track keyforsteam game prices (`v2.1.6-dev0`)
 
 ## 🚀 Quickstart
 
-1. Install via **Home Assistant Marketplace (fka HACS)** or copy `custom_components/keyforsteam` into your HA `/config/custom_components/`.
+1. Install via **Home Assistant Marketplace** or copy `custom_components/keyforsteam` into your HA `/config/custom_components/`.
 2. Restart Home Assistant.
 3. Go to **Settings → Devices & Services → Add Integration** and select **KeyforSteam (AllKeyShop)**.
 
@@ -74,9 +71,9 @@ Homeassistant integration to track keyforsteam game prices (`v2.1.6-dev0`)
 
 **Home Assistant Services:** `keyforsteam.get_prices`
 
-## 🔗 Automatic FaserF Ecosystem Connectors
+## 🔌 Integrations & Protocols
 
-| Connector | Protocol | Integration |
+| Integration | Protocol | Description |
 | :--- | :--- | :--- |
 | **Home Assistant Supervisor / Core** | `native` | Standardized `faserf-ha-templates` / `faserf-addon-sdk` lifecycle & repairs |
 
@@ -128,19 +125,11 @@ More sponsorship options: [https://github.com/sponsors/FaserF](https://github.co
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
-## 🤖 Autonomous Agent Commands
-
-Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
-
-- `@faserf-hermes-agent review` — Request an on-demand automated code review.
-- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
-- `@faserf-hermes-agent help` — Display supported commands and capabilities.
-
 ## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/ha-keyforsteam/issues).
 
 ## 📄 License
 
-Distributed under the [MIT License](LICENSE).
+Distributed under the [Apache-2.0 License](LICENSE).
 <!-- readme:footer-end -->
