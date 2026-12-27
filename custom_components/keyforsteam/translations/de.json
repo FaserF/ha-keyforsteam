@@ -21,6 +21,13 @@
           "allow_accounts": "Accounts/Logins einbeziehen (oft günstiger, kein Key).",
           "ignore_unrealistic_prices": "Unrealistische Preise ignorieren (ignoriere <0.80€ oder >70% Preisabfall)",
           "payment_method": "Zahlungsmethode (Preisvergleich)"
+        },
+        "data_description": {
+          "game_selection": "Spieltitel zur Preisüberwachung.",
+          "currency": "Währungscode für die angezeigten Spielpreise.",
+          "allow_accounts": "Auch Angebote mit fertigen Spielkonten statt Keys einbeziehen.",
+          "ignore_unrealistic_prices": "Offensichtliche Ausreißer- oder Fehlerpreise automatisch herausfiltern.",
+          "payment_method": "Bevorzugte Zahlungsart zur Berechnung der Gesamtgebühren."
         }
       },
       "privacy": {
@@ -30,6 +37,11 @@
           "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie",
           "sentinel_issues_opt_in": "Optional: Geschwärzte Fehler- & Diagnoseberichte über HA Sentinel teilen",
           "sentinel_analytics_opt_in": "Optional: Anonyme Nutzungszähler über HA Sentinel teilen"
+        },
+        "data_description": {
+          "privacy_accepted": "Bestätige, dass du die Datenverarbeitung dieser Integration geprüft hast.",
+          "sentinel_issues_opt_in": "Optional bereinigte Fehler- und Diagnoseberichte mit HA Sentinel teilen.",
+          "sentinel_analytics_opt_in": "Optional anonyme Nutzungszähler mit HA Sentinel teilen."
         }
       }
     },
@@ -87,7 +99,11 @@
         },
         "data_description": {
           "price_alert_threshold": "Lass dich benachrichtigen, wenn der Preis unter diesen Wert fällt (0 = deaktiviert)",
-          "update_interval": "Wie oft nach Preis-Updates gesucht werden soll (1-24 Stunden)"
+          "update_interval": "Wie oft nach Preis-Updates gesucht werden soll (1-24 Stunden)",
+          "currency": "Währungscode für die angezeigten Spielpreise.",
+          "allow_accounts": "Auch Angebote mit fertigen Spielkonten statt Keys einbeziehen.",
+          "ignore_unrealistic_prices": "Offensichtliche Ausreißer- oder Fehlerpreise automatisch herausfiltern.",
+          "payment_method": "Bevorzugte Zahlungsart zur Berechnung der Gesamtgebühren."
         },
         "sections": {
           "github_api": {
@@ -95,6 +111,9 @@
             "description": "Optionaler GitHub-API-Token für höhere Limits (5.000 Anfr./h). Wenn HA Sentinel installiert und mit GitHub verbunden ist, wird es automatisch genutzt.",
             "data": {
               "github_token": "GitHub Personal Access Token (optionales Override)"
+            },
+            "data_description": {
+              "github_token": "Optionales GitHub Personal Access Token zur Erhöhung der API-Limits für Update-Prüfungen."
             }
           }
         }

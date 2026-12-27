@@ -21,6 +21,13 @@
           "allow_accounts": "Include Accounts/Logins (often cheaper, not a key)",
           "ignore_unrealistic_prices": "Ignore unrealistic prices (ignore <0.80€ or >70% price drops)",
           "payment_method": "Payment Method (price comparison)"
+        },
+        "data_description": {
+          "game_selection": "Game title to track for price updates.",
+          "currency": "Currency code used for displayed game prices.",
+          "allow_accounts": "Include offers that sell pre-made game accounts instead of keys.",
+          "ignore_unrealistic_prices": "Filter out obvious outlier/error prices below market threshold.",
+          "payment_method": "Preferred payment method for calculating total offer fees."
         }
       },
       "privacy": {
@@ -30,6 +37,11 @@
           "privacy_accepted": "I understand and accept this data processing",
           "sentinel_issues_opt_in": "Optional: Share redacted error & diagnostic reports via HA Sentinel",
           "sentinel_analytics_opt_in": "Optional: Share anonymous usage counters via HA Sentinel"
+        },
+        "data_description": {
+          "privacy_accepted": "Confirm that you reviewed how this integration processes data.",
+          "sentinel_issues_opt_in": "Optionally share redacted error and diagnostic reports with HA Sentinel.",
+          "sentinel_analytics_opt_in": "Optionally share anonymous usage counters with HA Sentinel."
         }
       }
     },
@@ -87,7 +99,11 @@
         },
         "data_description": {
           "price_alert_threshold": "Get alerted when price drops below this value (0 = disabled)",
-          "update_interval": "How often to check for price updates (1-24 hours)"
+          "update_interval": "How often to check for price updates (1-24 hours)",
+          "currency": "Currency code used for displayed game prices.",
+          "allow_accounts": "Include offers that sell pre-made game accounts instead of keys.",
+          "ignore_unrealistic_prices": "Filter out obvious outlier/error prices below market threshold.",
+          "payment_method": "Preferred payment method for calculating total offer fees."
         },
         "sections": {
           "github_api": {
@@ -95,6 +111,9 @@
             "description": "Optional GitHub API token for higher rate limits (5,000 req/h). If HA Sentinel is installed and connected to GitHub, it is used automatically.",
             "data": {
               "github_token": "GitHub Personal Access Token (optional override)"
+            },
+            "data_description": {
+              "github_token": "Optional GitHub Personal Access Token to raise API rate limits for update checks."
             }
           }
         }
